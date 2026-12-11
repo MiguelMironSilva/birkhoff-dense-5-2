@@ -236,4 +236,5 @@ int main(int argc,char **argv){
     cerr<<"part "<<shard<<"/"<<shards<<" supports "<<cur<<" graphs "<<graphs<<" nodes";
     for(auto v:nodes)cerr<<" "<<v;
     cerr<<" leaves "<<leaves<<" positive "<<positive<<" unresolved "<<undecided<<" cpu "<<clock()*1./CLOCKS_PER_SEC<<endl;
+    return 0;
 }
