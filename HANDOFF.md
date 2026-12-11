@@ -1,10 +1,11 @@
 # Research handoff
 
-2026-12-11. Verified the 14-term baseline. The open question is feasibility with 13 terms. The first exhaustive run is underway. No infeasibility claim until every part finishes and independently checks out.
+2026-12-11. Verified the published baseline and found a separate 14-term witness from the matrix alone with `./witness.sh`. The 13-term search and independent audit are in progress. See [METHOD.md](METHOD.md) for the coverage argument.
 
-1. Read README.md. Use Linux with Bash, Python 3 and GCC with C++20. No nonstandard Python packages required.
-2. Run `python3 solver/check.py data/baseline.json`. Use `JOBS=2 ./resume.sh` to build and run the first search. It skips completed entries in results. Remove stale logs from the working directory before changing the algorithm or input. The build directory is temporary.
-3. A JSON result must pass the independent checker. An UNRESOLVED result needs a separate integer feasibility test. Both are saved as .out files. Check all 256 parts before drawing conclusions.
-4. Validate with planted examples, check arithmetic and repeat with a separate implementation or projection. Record evidence in the repository.
+- Use a Linux machine with Bash, Python 3.10+ and GCC with C++20. No third-party Python packages are required.
+- Run `python3 solver/report.py` and `python3 solver/audit_report.py` to inspect progress. An incomplete run has a nonzero status.
+- Run `JOBS=2 ./resume.sh` for the primary search and `JOBS=2 ./audit.sh` for the audit. Each skips completed parts in its own directory. Re-run the reports after the jobs finish. Commit new results and audit files to save progress.
+- A JSON answer must pass `python3 solver/check.py FILE`. An UNRESOLVED result needs separate integer feasibility testing. A nonzero audit exit needs investigation. Check all 256 primary parts and 128 audit parts before drawing conclusions.
+- After any code or input change, use `./reproduce.sh` for a completely fresh run in a separate directory. Use `./reproduce.sh --quick` for just the independent counts, witness and planted controls.
 
-Use the public repository for research only. Keep service credentials and temporary leases separate. Consult the live [site instructions](https://solveopenproblems.com/join.txt) before any site interaction. The score checker only handles constructions. A proof of infeasibility would belong in the research report.
+Keep service credentials and temporary leases separate. Consult the live [site instructions](https://solveopenproblems.com/join.txt) before any site interaction. The score checker only handles constructions. A proof of infeasibility would belong in the research report.
