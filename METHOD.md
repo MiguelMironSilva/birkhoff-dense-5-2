@@ -63,6 +63,8 @@ The audit stops immediately on any potential match or unresolved leaf. Its arith
 
 Run `tests/run.sh` to generate 12 deterministic positive controls with 9–12 distinct edges and projected ranks 10–13 after three lines. These tests supply the planted support to isolate the algebra and completion logic. Each returned primary witness is independently reconstructed in Python. The audit must stop at a possible solution in every test. Both test builds enable undefined-behavior checks. The graph generator has a separate Python count check.
 
+Three additional end-to-end tests independently compute the partition numbers for planted examples in Python. The production executables see only a numerical matrix and a partition selection. Both must detect the planted solution, including cases with three-line ranks 10, 11 and 13. This exercises generation and partition indexing as well as the solver core.
+
 This argument concerns exactly the given integer matrix and positive integer weights. It does not settle decompositions at higher precision, decompositions with arbitrary real weights, or other benchmark instances.
 
 ## Arithmetic bounds for the primary implementation
