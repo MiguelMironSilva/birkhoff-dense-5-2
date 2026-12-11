@@ -14,6 +14,10 @@ Our beam search at widths 100 and 500 did not find a witness with at most 14 ter
 
 All 256 parts completed. The 57,262 supports generated 2,506,844 multigraphs. The program tested 3,029,882,864 last-parameter equations and entered the fixed-weight completion check 347,028,657 times. The dimension was still positive at the end of column three on 775,195 branches. The fourth-column search handled these branches. No 13-term witness was found and **zero** leaves were unresolved. Counts describe search calls and may include repetitions.
 
+## Row-based audit
+
+All 128 parts completed. The 61,227 supports generated 2,719,452 multigraphs. The audit tested 3,351,936,886 last-parameter equations and performed 372,615,998 fixed-weight checks. The compiler was configured to stop on signed overflow. There was no potential match, unresolved leaf, assertion failure or overflow stop. Either search alone would suffice for the lower bound if implemented correctly. They use different projections, elimination methods and completion checks.
+
 ## Controls
 
 A clean quick replay regenerated the witness, matched both independent projected graph counts, and passed 12 planted positive cases per implementation under undefined-behavior checks. Both production entry points additionally passed three tests with their partition indices independently determined in Python. See [METHOD.md](METHOD.md) for the full coverage argument.

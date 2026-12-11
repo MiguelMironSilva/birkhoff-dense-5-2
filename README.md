@@ -1,8 +1,17 @@
-# Can 13 assignments reproduce share table B5_25_2?
+# B5_25_2 requires exactly 14 assignments with positive integer weights
+
+**Computational result, 11 December 2026.** [A 14-term construction](data/witness.json) reproduces the table exactly. Two exhaustive searches excluded 13 terms. Any shorter decomposition could be expanded to 13 terms by splitting positive integer weights, because the total weight is 10,000. Thus the integer minimum is **14**.
+
+| Exhaustive search | Cases with multiplicity | Parts finished | Solutions with 13 terms | Undecided leaves |
+|---|---:|---:|---:|---:|
+| First two selected columns | 2,506,844 | 256/256 | 0 | 0 |
+| First two selected rows | 2,719,452 | 128/128 | 0 | 0 |
+
+Each search separately covers the entire problem. See the [proof and algorithm](METHOD.md), [experiment log](PROGRESS.md) and [handoff](HANDOFF.md). This is a computer-assisted argument with source and replay instructions. It has not been peer-reviewed or formally verified in a proof assistant. The conclusion depends on the integer-weight rule.
 
 [The challenge](https://solveopenproblems.com/p/birkhoff-dense-5-2) asks for an exact decomposition of a 5 × 5 integer matrix as a sum of as few weighted permutation matrices as possible. Each positive integer weight buys one assignment of the five rows to distinct columns. Every row and column must sum to 10,000.
 
-[András Czégel, Table 8](https://arxiv.org/html/2610.25837v2#A4.T8) reports a lower bound of 13 and a construction using 14. Thus a single 13-term example or an exhaustive exclusion of 13 would settle the minimum. Any shorter decomposition could be split into 13 terms by allowing repeated assignments.
+[András Czégel, Table 8](https://arxiv.org/html/2610.25837v2#A4.T8) reports a lower bound of 13 and a construction using 14. The exhaustive lower bound closes that one-term gap for this instance.
 
 Run `python3 solver/check.py data/baseline.json` to verify the 14-term benchmark. See [HANDOFF.md](HANDOFF.md) for the current research state.
 
