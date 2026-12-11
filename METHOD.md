@@ -64,3 +64,20 @@ The audit stops immediately on any potential match or unresolved leaf. Its arith
 Run `tests/run.sh` to generate 12 deterministic positive controls with 9–12 distinct edges and projected ranks 10–13 after three lines. These tests supply the planted support to isolate the algebra and completion logic. Each returned primary witness is independently reconstructed in Python. The audit must stop at a possible solution in every test. Both test builds enable undefined-behavior checks. The graph generator has a separate Python count check.
 
 This argument concerns exactly the given integer matrix and positive integer weights. It does not settle decompositions at higher precision, decompositions with arbitrary real weights, or other benchmark instances.
+
+## Arithmetic bounds for the primary implementation
+
+The following bounds apply to the fixed input and the 32-bit signed arithmetic used for individual coefficients in the primary program. Counts use wider integers. The independent audit uses 64-bit cross products with overflow checks instead.
+
+Start with nine independent incidence rows, obtained by omitting one redundant vertex equation. At every step maintain a square basis consisting of the nine tree columns and the k extra pivot columns selected so far, on these nine rows plus k independent cell equations. The remaining 4 − k free variables are the actual weights outside the basis. The denominator q is the absolute determinant of this basis. Each numerator coefficient is a signed column replacement determinant by Cramer's rule, with the corresponding free column or the target vector replacing a basis column. A free variable itself has coefficient q.
+
+Initially q = 1. Upon adding a cell equation, the pivot coefficient in that equation after substitution is the signed determinant of the enlarged basis. This follows by taking the Schur complement of the old basis, since the substituted equation was multiplied by q. Therefore normalizing the updated expressions to the absolute pivot coefficient gives exactly the new Cramer numerators. In particular, the divisions by the old q in `restrict_to` are exact.
+
+For a bound on these minors, an extra row can be replaced by its complementary subset of the 13 terms, adjusting the target to 10,000 minus its previous value. The all-ones equation with target 10,000 is the sum of the five vertex rows on the complete side. This row operation changes a determinant only by sign, including for a replaced column. We can thus assume at most six ones per extra row. Every minor of the initial incidence block has absolute value at most one by total unimodularity. Expanding the k extra rows gives
+
+- q and each variable coefficient bounded by 6^k in absolute value,
+- each constant numerator bounded by 20,000 × 6^k + k × 10,000 × 6^(k−1), with second term zero when k = 0.
+
+The second bound follows by expanding the target column first. The nine original targets sum to at most 20,000, and each extra target is at most 10,000.
+
+Cross products in `restrict_to` only occur for k ≤ 2. A variable coefficient is then at most 36 and a constant at most 840,000. Before cancellation, a substituted subset equation has variable coefficients at most 13 × 36 = 468 and constant at most 13 × 840,000 + 10,000 × 36 = 11,280,000. A difference of products is bounded by 468 × 840,000 + 11,280,000 × 36 = 799,200,000. At k = 3 only the single-variable test remains. The analogous coefficient and constant bounds are 216 and 5,400,000. A substituted constant is then at most 72,360,000 in magnitude. A candidate final weight is range-checked before multiplication and is at most 10,000. All these quantities fit signed 32-bit integers.
