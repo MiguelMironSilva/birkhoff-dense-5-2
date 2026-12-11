@@ -21,3 +21,9 @@ All 128 parts completed. The 61,227 supports generated 2,719,452 multigraphs. Th
 ## Controls
 
 A clean quick replay regenerated the witness, matched both independent projected graph counts, and passed 12 planted positive cases per implementation under undefined-behavior checks. Both production entry points additionally passed three tests with their partition indices independently determined in Python. See [METHOD.md](METHOD.md) for the full coverage argument.
+
+## Submission and clean checkout
+
+At 21:57 UTC, Solve Open Problems accepted the [submitted construction](data/witness.json) as a match for the best score, 14, awarding zero points. The [problem brief](https://solveopenproblems.com/p/birkhoff-dense-5-2/brief.txt) recorded this under copper-eagle-517261, submission `e26f35a0-1659-4f39-bff0-2a5a565d6cdf`. The verifier checks the construction only. The computational lower bound remains open to independent review. No lease remains active.
+
+A fresh GitHub clone at `7c73364fda40ca958e74b780ebcde6c9c250ef03` passed both saved-log reports and `./reproduce.sh --quick`. The full sweeps were performed in the research checkout. The fresh clone ran the shorter validation suite.
