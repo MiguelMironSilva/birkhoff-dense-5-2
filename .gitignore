@@ -1,0 +1,7 @@
+/build/
+/scratch/
+__pycache__/
+.solve/
+credentials.json
+.env
+*.log
